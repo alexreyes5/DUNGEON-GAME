@@ -26,6 +26,10 @@ public Game(){
          //Enemy
          Enemy goblin = new Enemy("Goblin", 30, 5);
          hallway.setEnemy(goblin);
+        //Create Randomness
+         Random r = new Random();
+      int playerattack = r.nextInt(11)+ 10;
+      int monsterattack = r.nextInt(16)+ 20;
         // Start player
         currentRoom = entrance;
         Scanner sc = new Scanner(System.in); 
@@ -35,10 +39,11 @@ public Game(){
         System.out.println(currentRoom);
         if(currentRoom.getEnemy() != null){
         System.out.println("An enemy has appeared!. Defeat Enemy to gain key to treasure room. ");
-        System.out.println(currentRoom.getEnemy());
-        
+        System.out.println(currentRoom.getEnemy());        
         player.takeDamage(4);
         System.out.println("Enemy has attacked! Fight Back!");
+
+              
         System.out.println(player.toString());
         
          //System.out.println("You defeated the enemy and found a key!");
